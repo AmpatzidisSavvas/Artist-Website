@@ -1,8 +1,8 @@
 import Card from "../components/ui/Card";
 import AnimatedTitle from "../components/shared/AnimatedTitle";
-import TopCarousel from "../components/shared/TopCarousel";
 import SmallCard from "../components/ui/SmallCard";
 import ThreeDCarousel from "../components/shared/3dCarousel";
+import Masonry from "../components/shared/Masonry";
 
 const OPTIONS = [
 	"img/1.webp",
@@ -125,7 +125,34 @@ const Projects = () => {
 			<div className="px-5 py-20">
 				<AnimatedTitle title="Illustrations" containerClass="mt-5 mb-10 !text-pink-300 text-center" />
 
-				<TopCarousel slides={OPTIONS} />
+				<div className="px-5">
+					<Masonry
+						items={OPTIONS.map((img, index) => {
+							const id = img.match(/\/([^/]+)\.[^.]+$/)?.[1] ?? String(index + 1);
+
+							return {
+								id,
+								img
+							};
+						})}
+						columnWidth={350}
+						gap={12}
+						radius={5}
+						animateFrom="bottom"
+						hoverEffect="zoom"
+						captions="hover"
+						lightbox
+						draggable
+						columns="auto"
+						stagger={0.05}
+						duration={0.6}
+						bounce={0.15}
+						blurToFocus
+						focusOnHover={false}
+						parallax={0}
+						revealOnScroll
+					/>
+				</div>
 			</div>
 		</section>
 	);
