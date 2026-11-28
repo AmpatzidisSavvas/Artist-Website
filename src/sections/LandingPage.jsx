@@ -87,7 +87,7 @@ export default function LandingPage({ onEnter }) {
 						enablePan={false}
 						// Auto-rotate subtle movement until the user touches/drags
 						autoRotate={!hasInteracted}
-						autoRotateSpeed={1.5}
+						autoRotateSpeed={0.3}
 						enableDamping={true}
 						dampingFactor={0.05}
 						maxPolarAngle={Math.PI / 2}
