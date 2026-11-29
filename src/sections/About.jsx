@@ -71,10 +71,10 @@ const About = () => {
 									/>
 								</div>
 
-								<h3 className="text-2xl font-bold mb-4">
+								<h3 className="text-[1.25rem] text-center sm:text-2xl font-bold mb-4 md:text-left :">
 									<FadeTextReveal text={"Filmography"} />
 								</h3>
-								<h4 className="text-xl font-semibold">
+								<h4 className="text-[1.0625rem] text-center sm:text-xl font-semibold md:text-left ">
 									<FadeTextReveal text={"Unusual Mind (2025)"} />
 								</h4>
 								<div className="mt-2">

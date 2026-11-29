@@ -4,65 +4,66 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function FadeRevealParagraph({ paragraphs = [], highlights = [], highlightColor = "#ff0000" }) {
+export default function FadeRevealParagraph({ paragraphs = [], highlights = [], highlightColor = "#ff0000", className = "" }) {
 	const containerRef = useRef(null);
 
 	useEffect(() => {
 		if (!containerRef.current || paragraphs.length === 0) return;
 
-		const allChars = containerRef.current.querySelectorAll(".reveal-char");
+		const words = containerRef.current.querySelectorAll(".reveal-word");
 
-		const scrollConfig = {
-			trigger: containerRef.current,
-			start: "top 75%",
-			end: "bottom 45%",
-			scrub: true
-		};
-
-		let ctx = gsap.context(() => {
+		const ctx = gsap.context(() => {
 			gsap.fromTo(
-				allChars,
-				{ opacity: 0.2 },
+				words,
+				{ opacity: 0.32 },
 				{
 					opacity: 1,
-					duration: 0.3,
-					stagger: 0.01,
-					scrollTrigger: scrollConfig
+					stagger: 0.015,
+					ease: "none",
+					scrollTrigger: {
+						trigger: containerRef.current,
+						start: "top 85%",
+						end: "bottom 55%",
+						scrub: true
+					}
 				}
 			);
-		});
+		}, containerRef);
 
 		return () => ctx.revert();
 	}, [paragraphs]);
 
 	const shouldHighlight = (word) => {
 		const cleanWord = word
-			.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()“”]/g, "")
+			.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()“”"'-]/g, "")
 			.toLowerCase()
 			.trim();
-		return highlights.some((h) => cleanWord.includes(h.toLowerCase().trim()) || h.toLowerCase().trim().includes(cleanWord));
+		if (!cleanWord) return false;
+
+		return highlights.some((h) => {
+			const cleanH = h.toLowerCase().trim();
+			return cleanH && (cleanWord === cleanH || cleanWord.includes(cleanH));
+		});
 	};
 
 	return (
-		<div ref={containerRef} className="w-full select-none">
+		<div ref={containerRef} className={`w-full max-w-prose mx-auto ${className}`}>
 			{paragraphs.map((paraText, paraIdx) => {
-				const words = paraText.split(" ");
+				const normalizedText = paraText.trim().replace(/\s+/g, " ");
+				const words = normalizedText.split(" ");
 
 				return (
-					<p key={paraIdx} className="text-base leading-relaxed mb-6 last:mb-0">
+					<p key={paraIdx} className="text-sm sm:text-base leading-relaxed md:leading-relaxed mb-6 last:mb-0">
 						{words.map((word, wordIdx) => {
 							const isHighlighted = shouldHighlight(word);
 
 							return (
-								<span key={wordIdx} className="inline-block whitespace-nowrap" style={{ color: isHighlighted ? highlightColor : "inherit" }}>
-									{word.split("").map((char, charIdx) => (
-										<span key={charIdx} className="reveal-char inline-block opacity-20">
-											{char}
-										</span>
-									))}
-
-									<span className="reveal-char inline-block opacity-20">&nbsp;</span>
-								</span>
+								<React.Fragment key={wordIdx}>
+									<span className="reveal-word inline opacity-[0.32]" style={{ color: isHighlighted ? highlightColor : undefined }}>
+										{word}
+									</span>
+									{wordIdx < words.length - 1 && " "}
+								</React.Fragment>
 							);
 						})}
 					</p>
