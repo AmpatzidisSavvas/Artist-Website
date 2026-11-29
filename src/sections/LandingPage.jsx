@@ -63,11 +63,15 @@ export default function LandingPage({ onEnter }) {
 		<div className="relative w-screen h-screen bg-zinc-950 flex items-center justify-center overflow-hidden">
 			<div className="absolute inset-0 w-full h-full">
 				<Canvas
-					key={isMobile ? "mobile" : "desktop"}
-					dpr={[1, 2]}
+					dpr={isMobile ? [1, 1.5] : [1, 2]}
 					performance={{ min: 0.5 }}
 					camera={{ position: cameraPosition, fov: 45 }}
-					gl={{ powerPreference: "high-performance", antialias: true }}
+					gl={{
+						powerPreference: "high-performance",
+						antialias: !isMobile,
+						stencil: false,
+						depth: true
+					}}
 				>
 					<ambientLight intensity={0.6} color="#f1c232" />
 					<directionalLight position={[5, 8, 10]} intensity={3.5} color="#F5F5DC" castShadow />
@@ -85,7 +89,6 @@ export default function LandingPage({ onEnter }) {
 						minDistance={3}
 						maxDistance={isMobile ? 7.0 : 4.0}
 						enablePan={false}
-						// Auto-rotate subtle movement until the user touches/drags
 						autoRotate={!hasInteracted}
 						autoRotateSpeed={0.3}
 						enableDamping={true}
