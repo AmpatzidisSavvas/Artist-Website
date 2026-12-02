@@ -3,15 +3,50 @@ import FadeRevealParagraph from "../components/shared/FadeRevealParagraph";
 import FadeTextReveal from "../components/shared/FadeTextReveal";
 import ButtonBlue from "../components/ui/ButtonBlue";
 import gsap from "gsap";
-import { motion, AnimatePresence, easeInOut } from "framer-motion";
+import { motion } from "framer-motion";
+import { LogoLoop } from "../components/shared/LogoLoop";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import LiquidImageReveal from "../components/ui/LiquidImageReveal";
+
+const imageLogos = [
+	{
+		src: "img/2025_ADAF_LAURELS_blackTRans.webp",
+		alt: "Official Selection adaf 2025"
+	},
+	{
+		src: "img/CFF-14KOTINOS-1.webp",
+		alt: "Official Selection chania film festival 2026"
+	},
+	{
+		src: "img/Official_Selection_animasyros_2026.webp",
+		alt: "Official Selection animasyros 2026"
+	},
+	{
+		src: "img/OFFICIAL SELECTION - Kuova International Independent Film Festival - 2026.webp",
+		alt: "Official Selection Kuova International Independent Film Festival"
+	},
+	{
+		src: "img/Athens International Monthly Art Film Festival-Honorable-Mention.webp",
+		alt: "Athens International Monthly Art Film Festival Honorable-Mention"
+	},
+	{
+		src: "img/Ionian Contemporary Animation Festival ICONA 2026.webp",
+		alt: "Official Selection Ionian Contemporary Animation Festival ICONA 2026"
+	},
+	{
+		src: "img/OFFICIAL SELECTION - Animated Expressions Expo - 2023.webp",
+		alt: "OFFICIAL SELECTION - Animated Expressions Expo - 2023"
+	},
+	{
+		src: "img/OFFICIAL SELECTION - First-Time Filmmaker Sessions Volume 13 - 2024.webp",
+		alt: "OFFICIAL SELECTION - First-Time Filmmaker Sessions Volume 13 - 2024"
+	}
+];
 
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
 	const festivalContainerRef = useRef(null);
-	const [showImages, setShowImages] = useState(false);
 
 	useEffect(() => {
 		if (!festivalContainerRef.current) return;
@@ -90,95 +125,14 @@ const About = () => {
 											`
 										]}
 									/>
+									<div className="mt-8 flex flex-col sm:flex-row items-center gap-4 text-base leading-relaxed">
+										<ButtonBlue
+											title={<>Watch Film Here</>}
+											href={"https://youtu.be/_xJd7ZvUFc4?si=GA5onEsLdznPnSOo"}
+											containerClass={"flex-center gap-1 mx-auto sm:mx-0"}
+										/>
+									</div>
 								</div>
-								<div className="mt-16 flex flex-col sm:flex-row items-center gap-4 text-base leading-relaxed">
-									<ButtonBlue
-										title={<>Watch Film Here</>}
-										href={"https://youtu.be/_xJd7ZvUFc4?si=GA5onEsLdznPnSOo"}
-										containerClass={"flex-center gap-1 mx-auto sm:mx-0"}
-									/>
-									<ButtonBlue
-										title={
-											<span className="flex items-center gap-1">
-												Official Selections
-												<span className="font-extrabold text-md">{showImages ? " -" : " ＋"}</span>
-											</span>
-										}
-										onClick={() => setShowImages((prev) => !prev)}
-										containerClass={"flex-center gap-1 mx-auto sm:mx-0"}
-									/>
-								</div>
-
-								<AnimatePresence>
-									{showImages && (
-										<motion.div
-											initial={{ opacity: 0, gridTemplateRows: "0fr" }}
-											animate={{ opacity: 1, gridTemplateRows: "1fr" }}
-											exit={{ opacity: 0, gridTemplateRows: "0fr" }}
-											transition={{ duration: 0.8, ease: easeInOut }}
-											style={{ display: "grid" }}
-										>
-											<div className="overflow-hidden min-h-0 w-full">
-												<div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8 w-full max-w-4xl items-center justify-items-center justify-center mx-auto">
-													<img
-														src="img/2025_ADAF_LAURELS_blackTRans.webp"
-														alt="Official Selection adaf 2025"
-														width={300}
-														height={150}
-														loading="eager"
-														decoding="async"
-														className="w-1/2 sm:w-full h-auto object-contain"
-													/>
-													<img
-														src="img/CFF-14KOTINOS-1.webp"
-														alt="Official Selection chania film festival 2026"
-														width={300}
-														height={150}
-														loading="eager"
-														decoding="async"
-														className="w-1/2 sm:w-full h-auto object-contain"
-													/>
-													<img
-														src="img/Official_Selection_animasyros_2026.webp"
-														alt="Official Selection animasyros 2026"
-														width={300}
-														height={150}
-														loading="eager"
-														decoding="async"
-														className="w-1/2 sm:w-full h-auto object-contain"
-													/>
-													<img
-														src="img/OFFICIAL SELECTION - Kuova International Independent Film Festival - 2026.webp"
-														alt="Official Selection Kuova International Independent Film Festival"
-														width={300}
-														height={150}
-														loading="eager"
-														decoding="async"
-														className="w-1/2 sm:w-full h-auto object-contain"
-													/>
-													<img
-														src="img/Athens International Monthly Art Film Festival-Honorable-Mention.webp"
-														alt="Athens International Monthly Art Film Festival Honorable-Mention"
-														width={300}
-														height={150}
-														loading="eager"
-														decoding="async"
-														className="w-1/2 sm:w-full h-auto object-contain"
-													/>
-													<img
-														src="img/Ionian Contemporary Animation Festival ICONA 2026.webp"
-														alt="Official Selection Ionian Contemporary Animation Festival ICONA 2026 "
-														width={300}
-														height={150}
-														loading="eager"
-														decoding="async"
-														className="w-1/2 sm:w-full h-auto object-contain"
-													/>
-												</div>
-											</div>
-										</motion.div>
-									)}
-								</AnimatePresence>
 							</div>
 						</div>
 
@@ -188,6 +142,9 @@ const About = () => {
 						</div>
 					</div>
 				</div>
+			</div>
+			<div className="relative h-[200px] overflow-hidden mt-4">
+				<LogoLoop logos={imageLogos} speed={80} direction="left" logoHeight={100} gap={100} hoverSpeed={0} ariaLabel="Featured in" />
 			</div>
 		</section>
 	);
