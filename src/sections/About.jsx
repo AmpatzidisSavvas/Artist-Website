@@ -143,7 +143,7 @@ const About = () => {
 					</div>
 				</div>
 			</div>
-			<div className="relative h-[200px] overflow-hidden mt-4">
+			<div className="relative h-[100px] overflow-hidden mt-4">
 				<LogoLoop logos={imageLogos} speed={80} direction="left" logoHeight={100} gap={100} hoverSpeed={0} ariaLabel="Featured in" />
 			</div>
 		</section>
