@@ -12,11 +12,20 @@ const shuffleArray = (array) => {
 	return copy;
 };
 
+// True only on desktop/laptop screens with a fine pointer (excludes phones & tablets)
+const checkIsDesktopDevice = () => {
+	if (typeof window === "undefined") return false;
+	const isWideScreen = window.matchMedia("(min-width: 1024px)").matches;
+	const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+	return isWideScreen && hasFinePointer;
+};
+
 const Hero = () => {
 	const [playlist, setPlaylist] = useState([]);
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [isVideoReady, setIsVideoReady] = useState(false);
 	const [loadedVideos, setLoadedVideos] = useState(0);
+	const [isDesktop, setIsDesktop] = useState(checkIsDesktopDevice);
 
 	const heroRef = useRef(null);
 	const videoRef = useRef(null);
@@ -32,6 +41,25 @@ const Hero = () => {
 	useEffect(() => {
 		setPlaylist(shuffleArray(Array.from({ length: TOTAL_VIDEOS }, (_, i) => i + 1)));
 		setCurrentIndex(0);
+	}, []);
+
+	// Listen for viewport / device capability changes
+	useEffect(() => {
+		const widthQuery = window.matchMedia("(min-width: 1024px)");
+		const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+		const updateDevice = () => {
+			setIsDesktop(widthQuery.matches && pointerQuery.matches);
+		};
+
+		updateDevice();
+		widthQuery.addEventListener("change", updateDevice);
+		pointerQuery.addEventListener("change", updateDevice);
+
+		return () => {
+			widthQuery.removeEventListener("change", updateDevice);
+			pointerQuery.removeEventListener("change", updateDevice);
+		};
 	}, []);
 
 	const handleVideoLoad = useCallback(() => {
@@ -55,11 +83,28 @@ const Hero = () => {
 
 	const getVideoSrc = (index) => (index === undefined ? "" : `videos/hero-${index}.webm`);
 
-	// Update SVG filter attributes & layer styles directly in RAF (zero React re-renders on scroll)
 	useEffect(() => {
+		// No scroll effect at all on mobile and tablet
+		if (!isDesktop) {
+			if (frameLayerRef.current) {
+				frameLayerRef.current.style.visibility = "visible";
+			}
+			if (emberLayerRef.current) {
+				emberLayerRef.current.style.display = "none";
+			}
+			if (holeFillLayerRef.current) {
+				holeFillLayerRef.current.style.display = "none";
+			}
+			if (contentLayerRef.current) {
+				contentLayerRef.current.style.filter = "none";
+				contentLayerRef.current.style.opacity = "1";
+			}
+			return;
+		}
+
 		let rafId = null;
 
-		const applyBurnState = () => {
+		const applyScrollEffect = () => {
 			rafId = null;
 			if (!heroRef.current) return;
 
@@ -67,6 +112,10 @@ const Hero = () => {
 			const scrollableDistance = Math.max(1, rect.height * 0.55);
 			const scrolled = Math.min(Math.max(-rect.top, 0), scrollableDistance);
 			const progress = scrolled / scrollableDistance;
+
+			if (contentLayerRef.current) {
+				contentLayerRef.current.style.opacity = "1";
+			}
 
 			const isBurning = progress > 0.001;
 			const isBurnedOut = progress >= 0.995;
@@ -108,11 +157,11 @@ const Hero = () => {
 
 		const onScroll = () => {
 			if (rafId === null) {
-				rafId = window.requestAnimationFrame(applyBurnState);
+				rafId = window.requestAnimationFrame(applyScrollEffect);
 			}
 		};
 
-		applyBurnState();
+		applyScrollEffect();
 		window.addEventListener("scroll", onScroll, { passive: true });
 		window.addEventListener("resize", onScroll, { passive: true });
 
@@ -123,49 +172,55 @@ const Hero = () => {
 				window.cancelAnimationFrame(rafId);
 			}
 		};
-	}, [uid]);
+	}, [isDesktop, uid]);
 
 	return (
 		<div ref={heroRef} id="home" className="relative h-dvh w-screen overflow-x-hidden">
-			<svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
-				<defs>
-					<filter id={`burn-hole-filter-${uid}`} x="0%" y="0%" width="100%" height="100%">
-						<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="7" result="noise" />
-						<feColorMatrix ref={holeMatrixAlphaRef} in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 45 0" result="burnAlpha" />
-						<feComposite in="SourceGraphic" in2="burnAlpha" operator="in" />
-					</filter>
+			{isDesktop && (
+				<svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
+					<defs>
+						<filter id={`burn-hole-filter-${uid}`} x="0%" y="0%" width="100%" height="100%">
+							<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="7" result="noise" />
+							<feColorMatrix ref={holeMatrixAlphaRef} in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 45 0" result="burnAlpha" />
+							<feComposite in="SourceGraphic" in2="burnAlpha" operator="in" />
+						</filter>
 
-					<filter id={`ember-outer-filter-${uid}`} x="0%" y="0%" width="100%" height="100%">
-						<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="7" result="noise" />
-						<feColorMatrix ref={outerMatrixAlphaRef} in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 45 -1.58" result="outerAlpha" />
-						<feComposite in="SourceGraphic" in2="outerAlpha" operator="in" />
-					</filter>
-				</defs>
-			</svg>
+						<filter id={`ember-outer-filter-${uid}`} x="0%" y="0%" width="100%" height="100%">
+							<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="7" result="noise" />
+							<feColorMatrix ref={outerMatrixAlphaRef} in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 45 -1.58" result="outerAlpha" />
+							<feComposite in="SourceGraphic" in2="outerAlpha" operator="in" />
+						</filter>
+					</defs>
+				</svg>
+			)}
 
 			<div ref={frameLayerRef} id="video-frame" className="relative z-10 h-dvh w-screen overflow-hidden bg-blue-50">
-				<div
-					ref={emberLayerRef}
-					aria-hidden="true"
-					style={{
-						filter: `url(#ember-outer-filter-${uid})`,
-						display: "none",
-						willChange: "opacity"
-					}}
-					className="pointer-events-none absolute inset-0 z-10 size-full bg-gradient-to-t from-orange-600 via-amber-500 to-red-700"
-				/>
+				{isDesktop && (
+					<>
+						<div
+							ref={emberLayerRef}
+							aria-hidden="true"
+							style={{
+								filter: `url(#ember-outer-filter-${uid})`,
+								display: "none",
+								willChange: "opacity"
+							}}
+							className="pointer-events-none absolute inset-0 z-10 size-full bg-gradient-to-t from-orange-600 via-amber-500 to-red-700"
+						/>
 
-				<div
-					ref={holeFillLayerRef}
-					aria-hidden="true"
-					style={{
-						filter: `url(#burn-hole-filter-${uid})`,
-						display: "none"
-					}}
-					className="pointer-events-none absolute inset-0 z-20 size-full bg-blue-50"
-				/>
+						<div
+							ref={holeFillLayerRef}
+							aria-hidden="true"
+							style={{
+								filter: `url(#burn-hole-filter-${uid})`,
+								display: "none"
+							}}
+							className="pointer-events-none absolute inset-0 z-20 size-full bg-blue-50"
+						/>
+					</>
+				)}
 
-				<div ref={contentLayerRef} style={{ willChange: "filter" }} className="relative z-30 size-full bg-blue-75">
+				<div ref={contentLayerRef} style={{ willChange: isDesktop ? "filter" : "auto" }} className="relative z-30 size-full bg-blue-75">
 					{!isVideoReady && (
 						<div className="absolute inset-0 z-10 flex items-center justify-center">
 							<div className="flex space-x-2">
