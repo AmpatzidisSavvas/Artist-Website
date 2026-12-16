@@ -1,13 +1,40 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const SmallCard = ({ src }) => {
+const SmallCard = ({ src, delay = 2 }) => {
 	const [isVideoReady, setIsVideoReady] = useState(false);
+	const [isVisible, setIsVisible] = useState(false);
+	const cardRef = useRef(null);
+
 	const handleCanPlay = () => {
 		setIsVideoReady(true);
 	};
 
+	useEffect(() => {
+		const el = cardRef.current;
+		if (!el) return;
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					setIsVisible(true);
+					observer.unobserve(el);
+				}
+			},
+			{ threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+		);
+
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, []);
+
 	return (
-		<div className="bento-tilt_2">
+		<div
+			ref={cardRef}
+			style={{ transitionDelay: `${delay}ms` }}
+			className={`bento-tilt_2 overflow-hidden transition-all duration-700 ease-out ${
+				isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-[0.98]"
+			}`}
+		>
 			{!isVideoReady && (
 				<div className="absolute inset-0 flex items-center justify-center z-20">
 					<div className="flex space-x-2">
