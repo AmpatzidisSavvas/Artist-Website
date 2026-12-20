@@ -9,7 +9,8 @@ const ARTICLE_ITEMS = [
 	{
 		url: "https://3dtrek.gr/animasyros-2026/",
 		date: "24/09/2026",
-		title: "Animasyros 2026, The heart of animation beats in Syros"
+		title: "Animasyros 2026, The heart of animation beats in Syros",
+		image: "/img/Animasyros-2026.webp"
 	},
 	{
 		url: "https://chaniafilmfestival.com/portfolio/unusual-mind/",
@@ -32,7 +33,9 @@ const ARTICLE_ITEMS = [
 	},
 	{
 		url: "https://rejected.gr/ampatzidis",
-		date: "05/11/2023"
+		title: "Κομιξάδες της Θεσσαλονίκης: Σάββας «The Pack» Αμπατζίδης",
+		date: "05/11/2023",
+		image: "/img/Photo-Rejected.webp"
 	}
 ];
 
