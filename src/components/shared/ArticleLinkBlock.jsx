@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 
 const ARTICLE_ITEMS = [
-	"https://3dtrek.gr/creatives-of-greece-part-iii",
+	{
+		url: "https://3dtrek.gr/creatives-of-greece-part-iii",
+		title: "Creatives of Greece Part III",
+		date: "15/12/2026"
+	},
 	{
 		url: "https://3dtrek.gr/animasyros-2026/",
 		date: "24/09/2026",

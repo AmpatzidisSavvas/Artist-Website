@@ -18,13 +18,15 @@ const OPTIONS = [
 	"img/13.webp",
 	"img/9.webp",
 	"img/10.webp",
+	"img/22.webp",
 	"img/11.webp",
 	"img/15.webp",
 	"img/17.webp",
 	"img/12.webp",
 	"img/19.webp",
 	"img/20.webp",
-	"img/21.webp"
+	"img/21.webp",
+	"img/23.webp"
 ];
 
 const OPTIONS2 = [
