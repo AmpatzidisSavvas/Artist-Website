@@ -8,6 +8,7 @@ const StaggeredMenu = lazy(() => import("./components/layout/StaggeredMenu"));
 const Hero = lazy(() => import("./sections/Hero"));
 const About = lazy(() => import("./sections/About"));
 const Projects = lazy(() => import("./sections/Projects"));
+const News = lazy(() => import("./sections/News"));
 const Contact = lazy(() => import("./sections/Contact"));
 const Footer = lazy(() => import("./components/layout/Footer"));
 
@@ -52,6 +53,7 @@ function App() {
 
 		import("./sections/About");
 		import("./sections/Projects");
+		import("./sections/News");
 		import("./sections/Contact");
 		import("./components/layout/Footer");
 	}, []);
@@ -87,6 +89,7 @@ function App() {
 							<Hero />
 							<About />
 							<Projects />
+							<News />
 							<Contact />
 							<Footer />
 						</main>

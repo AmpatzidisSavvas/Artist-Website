@@ -10,6 +10,7 @@ export const StaggeredMenu = ({
 		{ label: "Home", ariaLabel: "Go to home page", link: "/#home" },
 		{ label: "About", ariaLabel: "Learn about us", link: "/#about" },
 		{ label: "Work", ariaLabel: "View our services", link: "/#work" },
+		{ label: "News", ariaLabel: "View our news", link: "/#news" },
 		{ label: "Contact", ariaLabel: "Get in touch", link: "/#contact" }
 	],
 	socialItems = [
